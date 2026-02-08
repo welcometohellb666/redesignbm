@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Обучение тату в Первоуральске — Курсы Марины Морро</title>
+    <meta name="description" content="Профессиональное обучение татуировке в Первоуральске. Курсы от Марины Морро. Теория и практика. Сертификат." />
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://static.tildacdn.com/css/fonts-tildasans.css">
+
+    <style>
+        /* --- 1. ПЕРВЫЙ БЛОК (ФОТО КАК ДИАГОНАЛЬНАЯ ЛЕНТА) --- */
+        .edu-intro {
+            background-color: #fff;
+            color: #000;
+            padding: 0; /* Убираем отступы, чтобы лента касалась краев */
+            overflow: hidden;
+            display: flex;
+            align-items: stretch; /* Растягиваем на всю высоту */
+            min-height: 600px;
+        }
+        
+        /* Текст слева */
+        .edu-text-col {
+            flex: 1;
+            padding: 100px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 2;
+        }
+        .edu-title {
+            font-size: 32px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            line-height: 1.3;
+            font-family: 'Georgia', serif;
+        }
+        .edu-desc {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .edu-desc ul {
+            list-style: none; padding: 0; margin: 20px 0;
+        }
+        .edu-desc li {
+            margin-bottom: 10px; padding-left: 20px; position: relative;
+        }
+        .edu-desc li::before {
+            content: '•'; color: var(--pink); position: absolute; left: 0; font-weight: bold;
+        }
+
+        /* Фото справа (ЛЕНТА / РОМБ) */
+        .edu-img-col {
+            flex: 1;
+            position: relative;
+            min-height: 400px;
+        }
+        .ribbon-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            /* Форма диагональной ленты (параллелограмм) */
+            clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+        }
+
+        /* Адаптив для мобилок */
+        @media (max-width: 900px) {
+            .edu-intro { flex-direction: column-reverse; }
+            .edu-img-col { min-height: 350px; }
+            .ribbon-img { clip-path: none; } /* На телефоне просто прямоугольник */
+            .edu-text-col { padding: 50px 20px; }
+        }
+
+        /* --- 2. БЛОК С ЦЕНАМИ И ФОТО --- */
+        .pricing-section {
+            background-color: #111;
+            padding: 80px 0;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .price-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            overflow: hidden; /* Чтобы фото не вылезало */
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+        .price-card:hover {
+            border-color: var(--pink);
+            transform: translateY(-5px);
+        }
+        
+        /* Фото внутри карточки */
+        .course-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid #333;
+        }
+
+        .price-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .price-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .price-box {
+            margin-bottom: 20px;
+        }
+        .old-price {
+            display: block;
+            font-size: 18px;
+            color: #777;
+            text-decoration: line-through;
+            margin-bottom: 5px;
+        }
+        .new-price {
+            display: block;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--pink);
+        }
+        .price-desc {
+            color: #ccc;
+            margin-bottom: 30px;
+            flex-grow: 1;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* --- ИНФОБЛОК (5 ОВАЛОВ) --- */
+        .info-bg {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://static.tildacdn.com/tild3561-6439-4932-b062-346139333835/noroot.png');
+            background-size: cover; background-position: center; text-align: center; color: #fff; padding: 80px 20px; position: relative;
+        }
+        .info-bg-content { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+        .info-text-intro { font-size: 16px; line-height: 1.5; margin-bottom: 30px; max-width: 700px; color: #fff; }
+        .info-divider { width: 100%; height: 1px; background: rgba(255,255,255,0.3); margin: 10px 0 30px; }
+        .info-oval {
+            display: flex; align-items: center; justify-content: center; width: 100%; max-width: 600px; height: 55px;
+            border-radius: 50px; margin-bottom: 15px; padding: 0 20px; font-size: 16px; font-weight: bold; text-align: center;
+            line-height: 1.2; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .oval-static { background: #ffffff; color: #000000; border: 2px solid #fff; }
+        .oval-link { background: rgba(20, 20, 20, 0.9); border: 1px solid var(--pink); color: #fff; text-decoration: none; transition: 0.3s; cursor: pointer; }
+        .oval-link:hover { background: var(--pink); border-color: var(--pink); color: #fff; }
+        a.oval-link { display: flex; }
+
+        /* --- КОНТАКТЫ --- */
+        .contacts-flex { display: flex; flex-wrap: wrap; background: #292929; }
+        .map-wrapper { flex: 1; min-width: 300px; height: 500px; }
+        .map-wrapper iframe { width: 100%; height: 100%; border: none; filter: grayscale(100%) invert(100%); }
+        .contact-data { flex: 1; min-width: 300px; padding: 50px; display: flex; flex-direction: column; justify-content: center; color: #fff; }
+        .contact-row { margin-bottom: 25px; }
+        .phone-link { font-size: 24px; font-weight: bold; display: block; text-decoration: none; }
+        .phone-desc { font-size: 14px; color: #aaa; margin-top: 5px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+    <div class="sidebar" id="sidebar">
+        <ul class="menu-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="portfolio_tatu.html">Портфолио Тату</a></li>
+            <li><a href="portfolio_pirsing.html">Портфолио Пирсинг</a></li>
+            <li><a href="uhod_tatu.html">Уход за тату</a></li>
+            <li><a href="healer.html">Уход за пирсингом</a></li>
+            <li><a href="obuchenie_tatu.html" style="color:var(--pink);">Обучение тату</a></li>
+            <li><a href="obuchenie_pirsing.html">Обучение пирсингу</a></li>
+            <li><a href="okrashivanie-botoks-keratin.html">Волосы / Окрашивание</a></li>
+            <li><a href="lazernoye-udaleniye.html">Лазерное удаление</a></li>
+            <li><a href="contakty.html">Контакты</a></li>
+            <li><a href="https://dikidi.net/#widget=165223" style="color:var(--pink);">Онлайн-Запись</a></li>
+        </ul>
+    </div>
+
+    <header>
+        <div class="burger-btn" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+        <a href="index.html" class="logo">BLACKMARK</a>
+        <a href="https://vk.com/black_mark_pvk" target="_blank" class="social-link">VK</a>
+    </header>
+
+    <a href="contakty.html" class="float-btn">КОНТАКТЫ</a>
+
+
+    <section class="edu-intro">
+        <div class="edu-text-col">
+            <h1 class="edu-title">Я, Марина Морро, а это мои обучающие курсы тату в Первоуральске!</h1>
+            <div class="edu-desc">
+                <p>Если вы давно мечтаете научиться делать татуировки, мои курсы — это ваш шанс! Я предлагаем профессиональное обучение тату, где опытные мастера помогут вам освоить все тонкости этого искусства.</p>
+                
+                <p><strong>Что вы получите:</strong></p>
+                <ul>
+                    <li>Индивидуальный подход и поддержка тату-мастеров, которые обучают с вниманием к каждому ученику.</li>
+                    <li>Практические навыки, которые помогут уверенно начать карьеру в индустрии.</li>
+                    <li>Сертифицированное обучение тату в Первоуральске.</li>
+                </ul>
+                
+                <p>Зачем ждать? Если вы говорите: "Хочу делать тату!" — значит, действуйте уже сегодня! Запишитесь на наши курсы тату в Первоуральске и сделайте первый шаг к осуществлению своей мечты!</p>
+            </div>
+            
+            <a href="https://vk.com/m.morro" target="_blank" class="btn btn-pink" style="align-self: flex-start;">НАПИСАТЬ МАСТЕРУ</a>
+        </div>
+
+        <div class="edu-img-col">
+            <img src="https://static.tildacdn.com/tild3365-3662-4665-a530-353937646661/noroot.png" class="ribbon-img" alt="Марина Морро">
+        </div>
+    </section>
+
+
+    <div class="marquee-wrap">
+        <div class="marquee-text">ОБУЧЕНИЕ ТАТУ &nbsp;&nbsp; • &nbsp;&nbsp; СТАНЬ МАСТЕРОМ &nbsp;&nbsp; • &nbsp;&nbsp; ТЕОРИЯ И ПРАКТИКА</div>
+    </div>
+
+
+    <section class="pricing-section">
+        <div class="container">
+            <h2 style="text-align: center; color: #fff; font-size: 36px; margin-bottom: 50px;">ТАРИФЫ НА ОБУЧЕНИЕ</h2>
+            
+            <div class="pricing-grid">
+                
+                <div class="price-card">
+                    <img src="https://static.tildacdn.com/tild6533-3366-4530-a437-313966666563/GEM5-gOsJHI.jpg" class="course-img" alt="Базовый курс">
+                    
+                    <div class="price-content">
+                        <div class="price-title">БАЗОВЫЙ ТАРИФ</div>
+                        <div class="price-box">
+                            <span class="old-price">28 000 ₽</span>
+                            <span class="new-price">25 000 ₽</span>
+                        </div>
+                        <div class="price-desc">
+                            Вводный курс для новичков. Основы безопасности, оборудование, контур и закрас. Идеально для старта.
+                        </div>
+                        <a href="https://vk.com/m.morro" target="_blank" class="btn btn-pink" style="width:100%">ЗАПИСАТЬСЯ</a>
+                    </div>
+                </div>
+
+                <div class="price-card">
+                    <img src="https://static.tildacdn.com/tild6231-3865-4336-b430-636131373536/BEZucW6wIT4.jpg" class="course-img" alt="База + Практика">
+                    
+                    <div class="price-content">
+                        <div class="price-title">БАЗА + ПРАКТИКА</div>
+                        <div class="price-box">
+                            <span class="old-price">50 000 ₽</span>
+                            <span class="new-price">45 000 ₽</span>
+                        </div>
+                        <div class="price-desc">
+                            Расширенный курс. Больше практики на моделях, сложные техники, работа с тенями и цветом. Портфолио по итогу.
+                        </div>
+                        <a href="https://vk.com/m.morro" target="_blank" class="btn btn-pink" style="width:100%">ЗАПИСАТЬСЯ</a>
+                    </div>
+                </div>
+
+                <div class="price-card" style="border-color: var(--pink);">
+                    <img src="https://static.tildacdn.com/tild3365-3662-4665-a530-353937646661/noroot.png" class="course-img" alt="INSIDER">
+                    
+                    <div class="price-content">
+                        <div class="price-title" style="color: var(--pink);">INSIDER</div>
+                        <div class="price-box">
+                            <span class="old-price">80 000 ₽</span>
+                            <span class="new-price">55 000 ₽</span>
+                        </div>
+                        <div class="price-desc">
+                            Полное погружение. Все секреты мастерства, продвижение, личное наставничество и поддержка после курса.
+                        </div>
+                        <a href="https://vk.com/m.morro" target="_blank" class="btn btn-pink" style="width:100%">ЗАПИСАТЬСЯ</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <div class="marquee-wrap">
+        <div class="marquee-text">ЛУЧШИЕ УЧЕНИКИ ОСТАЮТСЯ РАБОТАТЬ В СТУДИИ &nbsp;&nbsp; • &nbsp;&nbsp; ТВОЯ НОВАЯ ПРОФЕССИЯ</div>
+    </div>
+
+
+    <section class="info-bg">
+        <div class="info-bg-content">
+            
+            <div class="info-text-intro">
+                В нашей студии вы найдете дружелюбную атмосферу, в которой каждый клиент чувствует себя комфортно и уверенно. Мы уделяем особое внимание каждому клиенту и стараемся сделать процесс нанесения татуировки или пирсинга максимально приятным и безболезненным.
+            </div>
+            
+            <div class="info-divider"></div>
+            
+            <div class="info-oval oval-static">Работаем для вас: с 11:00-20:00</div>
+            <div class="info-oval oval-static">Все сеансы проходят по предварительной записи</div>
+            <a href="https://vk.com/gim105478249" target="_blank" class="info-oval oval-link">НАПИСАТЬ В VK (СТУДИЯ)</a>
+            <a href="https://vk.com/id819592651" target="_blank" class="info-oval oval-link">Егор Хэлл (Пирсинг)</a>
+            <a href="https://vk.com/m.morro" target="_blank" class="info-oval oval-link">Марина Морро (Тату)</a>
+        </div>
+    </section>
+
+
+    <div class="contacts-flex">
+        <div class="map-wrapper">
+             <iframe src="https://yandex.ru/map-widget/v1/?ll=59.962841%2C56.915621&z=16&pt=59.962841%2C56.915621,pm2dnl&text=Black%20Mark" width="100%" height="100%" frameborder="0" style="filter: grayscale(100%) invert(100%);"></iframe>
+        </div>
+        <div class="contact-data">
+            <h2 style="margin-bottom: 30px;">НАШИ КОНТАКТЫ</h2>
+            
+            <div class="contact-row">
+                <a href="tel:+79935245578" class="phone-link" style="color: #fff;">+7 993 524 55 78</a>
+                <span class="phone-desc">Тату / Обучение</span>
+            </div>
+
+            <div class="contact-row">
+                <a href="tel:+79956763408" class="phone-link" style="color: var(--pink);">+7 995 676 34 08</a>
+                <span class="phone-desc">Пирсинг</span>
+            </div>
+
+            <div class="contact-row">
+                <a href="tel:+79025010782" class="phone-link" style="color: #ccc; text-decoration: underline;">+7 902 501 07 82</a>
+                <span class="phone-desc">Лазерное удаление</span>
+            </div>
+
+            <div style="font-size: 18px; line-height: 1.5; margin-top: 10px;">
+                г. Первоуральск, ул. Вайнера 45В<br>
+                <span style="font-size: 14px; color: #777;">Встаете лицом к магазину «ПРИЗМА», вход слева за углом, 2 этаж.</span>
+            </div>
+        </div>
+    </div>
+
+
+    <footer>
+        © 2016-2024 Black Mark Studio | Разработка — Егор Хэлл
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+            document.querySelector('.burger-btn').classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>

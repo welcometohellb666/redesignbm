@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лазерное удаление тату и татуажа — Олеся Семерская | Black Mark</title>
+    <meta name="description" content="Лазерное удаление татуировок и перманентного макияжа в Первоуральске. Мастер Олеся Семерская. Безопасно и эффективно." />
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://static.tildacdn.com/css/fonts-tildasans.css">
+
+    <style>
+        /* --- 1. ПЕРВЫЙ БЛОК (БЕЛЫЙ, НА ВЕСЬ ЭКРАН) --- */
+        .laser-intro {
+            background-color: #fff;
+            color: #000;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: stretch;
+            height: 100vh; /* Высота экрана */
+            min-height: 600px;
+            position: relative;
+            margin-top: -60px; /* Компенсация меню */
+            padding-top: 60px;
+        }
+        
+        /* Текст слева */
+        .laser-text-col {
+            flex: 1;
+            padding: 0 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 2;
+        }
+        
+        .laser-intro-content {
+            font-size: 15px; /* Компактный шрифт */
+            line-height: 1.5;
+            color: #333;
+            max-width: 650px;
+        }
+        .laser-intro-content h1 {
+            font-size: 24px; /* Компактный заголовок */
+            font-weight: 900;
+            color: #000;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif;
+            line-height: 1.3;
+        }
+        .laser-intro-content p {
+            margin-bottom: 10px;
+        }
+
+        /* Фото справа (ЛЕНТА) */
+        .laser-img-col {
+            flex: 1;
+            position: relative;
+            height: 100%;
+        }
+        .ribbon-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            /* Форма ленты */
+            clip-path: polygon(20% 0, 100% 0, 80% 100%, 0% 100%);
+        }
+
+        /* Адаптив */
+        @media (max-width: 900px) {
+            .laser-intro { 
+                flex-direction: column-reverse; 
+                height: auto; 
+                padding-top: 80px;
+                padding-bottom: 40px;
+            }
+            .laser-img-col { height: 400px; width: 100%; }
+            .ribbon-img { clip-path: none; } 
+            .laser-text-col { padding: 30px 20px; }
+        }
+
+        /* --- 2. БЛОК УСЛУГ --- */
+        .services-section {
+            background-color: #111;
+            padding: 80px 0;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            padding: 40px 30px;
+            border-radius: 10px;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .service-card:hover {
+            border-color: var(--pink);
+            transform: translateY(-5px);
+        }
+        .service-icon { font-size: 40px; margin-bottom: 20px; }
+        .service-title { font-size: 22px; font-weight: bold; color: #fff; margin-bottom: 15px; text-transform: uppercase; }
+        .service-desc { color: #ccc; font-size: 15px; line-height: 1.6; }
+
+        /* --- ИНФОБЛОК --- */
+        .info-bg {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://static.tildacdn.com/tild3561-6439-4932-b062-346139333835/noroot.png');
+            background-size: cover; background-position: center; text-align: center; color: #fff; padding: 80px 20px; position: relative;
+        }
+        .info-bg-content { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+        .info-text-intro { font-size: 16px; line-height: 1.5; margin-bottom: 30px; max-width: 700px; color: #fff; }
+        .info-divider { width: 100%; height: 1px; background: rgba(255,255,255,0.3); margin: 10px 0 30px; }
+        .info-oval {
+            display: flex; align-items: center; justify-content: center; width: 100%; max-width: 600px; height: 55px;
+            border-radius: 50px; margin-bottom: 15px; padding: 0 20px; font-size: 16px; font-weight: bold; text-align: center;
+            line-height: 1.2; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .oval-static { background: #ffffff; color: #000000; border: 2px solid #fff; }
+        .oval-link { background: rgba(20, 20, 20, 0.9); border: 1px solid var(--pink); color: #fff; text-decoration: none; transition: 0.3s; cursor: pointer; }
+        .oval-link:hover { background: var(--pink); border-color: var(--pink); color: #fff; }
+        a.oval-link { display: flex; }
+
+        /* --- КОНТАКТЫ --- */
+        .contacts-flex { display: flex; flex-wrap: wrap; background: #292929; }
+        .map-wrapper { flex: 1; min-width: 300px; height: 500px; }
+        .map-wrapper iframe { width: 100%; height: 100%; border: none; filter: grayscale(100%) invert(100%); }
+        .contact-data { flex: 1; min-width: 300px; padding: 50px; display: flex; flex-direction: column; justify-content: center; color: #fff; }
+        .contact-row { margin-bottom: 25px; }
+        .phone-link { font-size: 24px; font-weight: bold; display: block; text-decoration: none; }
+        .phone-desc { font-size: 14px; color: #aaa; margin-top: 5px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+    <div class="sidebar" id="sidebar">
+        <ul class="menu-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="portfolio_tatu.html">Портфолио Тату</a></li>
+            <li><a href="portfolio_pirsing.html">Портфолио Пирсинг</a></li>
+            <li><a href="uhod_tatu.html">Уход за тату</a></li>
+            <li><a href="healer.html">Уход за пирсингом</a></li>
+            <li><a href="obuchenie_tatu.html">Обучение тату</a></li>
+            <li><a href="obuchenie_pirsing.html">Обучение пирсингу</a></li>
+            <li><a href="okrashivanie-botoks-keratin.html">Волосы / Окрашивание</a></li>
+            <li><a href="lazernoye-udaleniye.html" style="color:var(--pink);">Лазерное удаление</a></li>
+            <li><a href="contakty.html">Контакты</a></li>
+            <li><a href="https://dikidi.net/#widget=165223" style="color:var(--pink);">Онлайн-Запись</a></li>
+        </ul>
+    </div>
+
+    <header>
+        <div class="burger-btn" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+        <a href="index.html" class="logo">BLACKMARK</a>
+        <a href="https://vk.com/black_mark_pvk" target="_blank" class="social-link">VK</a>
+    </header>
+
+    <a href="contakty.html" class="float-btn">КОНТАКТЫ</a>
+
+
+    <section class="laser-intro">
+        <div class="laser-text-col">
+            <div class="laser-intro-content">
+                <h1>Привет! Меня зовут Олеся Семерская, занимаюсь лазерным удалением тату и перманентного макияжа в Первоуральске!</h1>
+                
+                <p>Добро пожаловать на мою страницу, посвященную искусству лазерного удаления тату и татуажа! Я с уверенностью и профессионализмом помогу вам избавиться от нежелательных рисунков на коже.</p>
+                
+                <p>Благодаря современным технологиям лазерное удаление тату, татуажа, перманента бровей и губ стало максимально комфортным и безопасным.</p>
+                
+                <p>Всегда с уважением и вниманием отношусь к вашим пожеланиям, предлагая индивидуальный подход к каждому случаю.</p>
+                
+                <p>В моем уютном пространстве вы сможете расслабиться и насладиться процессом освобождения от старого татуажа. Я понимаю, что каждая история уникальна, и готова поддержать вас на пути к чистой и обновленной коже.</p>
+            </div>
+            
+            <a href="https://vk.com/semerapsqdtattoo" target="_blank" class="btn btn-pink" style="align-self: flex-start; margin-top: 25px;">НАПИСАТЬ МАСТЕРУ</a>
+        </div>
+
+        <div class="laser-img-col">
+            <img src="https://static.tildacdn.com/tild6533-3366-4530-a437-313966666563/GEM5-gOsJHI.jpg" class="ribbon-img" alt="Олеся Семерская">
+        </div>
+    </section>
+
+
+    <div class="marquee-wrap">
+        <div class="marquee-text">ИСПРАВЛЮ ОШИБКИ НА ВАШЕЙ КОЖЕ &nbsp;&nbsp; • &nbsp;&nbsp; ИСПРАВЛЮ ОШИБКИ НА ВАШЕЙ КОЖЕ &nbsp;&nbsp; • &nbsp;&nbsp; ИСПРАВЛЮ ОШИБКИ НА ВАШЕЙ КОЖЕ</div>
+    </div>
+
+
+    <section class="services-section">
+        <div class="container">
+            <h2 style="text-align: center; color: #fff; font-size: 32px; margin-bottom: 50px;">МОИ УСЛУГИ</h2>
+            
+            <div class="services-grid">
+                
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <div class="service-title">Лазерное удаление тату</div>
+                    <div class="service-desc">
+                        Безопасное выведение пигмента без шрамов и рубцов. Работаем с черными и цветными татуировками любого размера. Используем неодимовый лазер нового поколения.
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">👄</div>
+                    <div class="service-title">Удаление татуажа</div>
+                    <div class="service-desc">
+                        Деликатное удаление перманентного макияжа бровей, губ и век. Исправление старых, некачественных работ, изменение цвета и формы.
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <div class="service-title">Карбоновый пилинг</div>
+                    <div class="service-desc">
+                        Процедура для очищения и омоложения кожи. Сужает поры, выравнивает тон лица, борется с акне и пигментацией. Мгновенный эффект сияния.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <div class="marquee-wrap">
+        <div class="marquee-text">ИСПРАВЛЮ ОШИБКИ НА ВАШЕЙ КОЖЕ &nbsp;&nbsp; • &nbsp;&nbsp; ИСПРАВЛЮ ОШИБКИ НА ВАШЕЙ КОЖЕ &nbsp;&nbsp; • &nbsp;&nbsp; ИСПРАВЛЮ ОШИБКИ НА ВАШЕЙ КОЖЕ</div>
+    </div>
+
+
+    <section class="info-bg">
+        <div class="info-bg-content">
+            
+            <div class="info-text-intro">
+                В нашей студии вы найдете дружелюбную атмосферу, в которой каждый клиент чувствует себя комфортно и уверенно.
+            </div>
+            
+            <div class="info-divider"></div>
+            
+            <div class="info-oval oval-static">Работаем для вас: с 11:00-20:00</div>
+            <div class="info-oval oval-static">Все сеансы проходят по предварительной записи</div>
+            <a href="https://vk.com/gim105478249" target="_blank" class="info-oval oval-link">НАПИСАТЬ В VK (СТУДИЯ)</a>
+            
+            <a href="https://vk.com/semerapsqdtattoo" target="_blank" class="info-oval oval-link">Олеся Семерская (Лазер)</a>
+            
+        </div>
+    </section>
+
+
+    <div class="contacts-flex">
+        <div class="map-wrapper">
+             <iframe src="https://yandex.ru/map-widget/v1/?ll=59.962841%2C56.915621&z=16&pt=59.962841%2C56.915621,pm2dnl&text=Black%20Mark" width="100%" height="100%" frameborder="0" style="filter: grayscale(100%) invert(100%);"></iframe>
+        </div>
+        <div class="contact-data">
+            <h2 style="margin-bottom: 30px;">НАШИ КОНТАКТЫ</h2>
+            
+            <div class="contact-row">
+                <a href="tel:+79935245578" class="phone-link" style="color: #fff;">+7 993 524 55 78</a>
+                <span class="phone-desc">Тату / Обучение</span>
+            </div>
+
+            <div class="contact-row">
+                <a href="tel:+79956763408" class="phone-link" style="color: var(--pink);">+7 995 676 34 08</a>
+                <span class="phone-desc">Пирсинг</span>
+            </div>
+
+            <div class="contact-row">
+                <a href="tel:+79025010782" class="phone-link" style="color: #ccc; text-decoration: underline;">+7 902 501 07 82</a>
+                <span class="phone-desc">Лазерное удаление</span>
+            </div>
+
+            <div style="font-size: 18px; line-height: 1.5; margin-top: 10px;">
+                г. Первоуральск, ул. Вайнера 45В<br>
+                <span style="font-size: 14px; color: #777;">Встаете лицом к магазину «ПРИЗМА», вход слева за углом, 2 этаж.</span>
+            </div>
+        </div>
+    </div>
+
+
+    <footer>
+        © 2016-2024 Black Mark Studio | Разработка — Егор Хэлл
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+            document.querySelector('.burger-btn').classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>

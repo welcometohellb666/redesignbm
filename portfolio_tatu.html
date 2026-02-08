@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тату мастера Black Mark — Студия в Первоуральске</title>
+    <meta name="description" content="Добро пожаловать в тату-студию Black Mark в Первоуральске! Мы — команда опытных мастеров, увлеченных искусством татуировки." />
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://static.tildacdn.com/css/fonts-tildasans.css">
+
+    <style>
+        /* Специфичные стили для этой страницы */
+        
+        /* 1. ПЕРВЫЙ БЛОК (ЛЕВЫЙ КРАЙ, 90% ШИРИНЫ) */
+        .welcome-block {
+            background-color: #000;
+            color: #fff;
+            padding: 90px 20px 40px; 
+            text-align: left;
+        }
+        
+        .welcome-container {
+            max-width: 90%; 
+            margin: 0 auto;
+        }
+
+        .welcome-title {
+            font-size: 18px; 
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: #fff;
+            text-align: left;
+        }
+        
+        .welcome-text {
+            font-size: 18px;
+            line-height: 1.5;
+            color: #dcdcdc;
+            text-align: left;
+        }
+        
+        .welcome-text p {
+            margin-bottom: 10px;
+        }
+
+        /* 2. МАСТЕРА (КВАДРАТЫ) */
+        .masters-section {
+            background-color: #111;
+            padding: 60px 0;
+        }
+        .masters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            justify-content: center;
+        }
+        .master-item {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .master-photo-sq {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            object-position: top;
+        }
+        .master-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .master-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 5px;
+            font-family: 'Georgia', serif;
+        }
+        .master-role {
+            font-size: 14px;
+            color: var(--pink);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .master-desc {
+            font-size: 15px;
+            color: #ccc;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        /* 3. ИНФОБЛОК (ОБНОВЛЕННЫЙ) */
+        .info-bg {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://static.tildacdn.com/tild3561-6439-4932-b062-346139333835/noroot.png');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            color: #fff;
+            padding: 80px 20px;
+            position: relative;
+        }
+        .info-bg-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Текст вступления инфоблока */
+        .info-text-intro {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            max-width: 700px;
+            color: #fff;
+        }
+
+        .info-divider {
+            width: 100%;
+            height: 1px;
+            background: rgba(255,255,255,0.3);
+            margin: 10px 0 30px;
+        }
+
+        /* ОБЩИЙ СТИЛЬ ОВАЛА (ШИРОКИЕ И НИЗКИЕ) */
+        .info-oval {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;           
+            max-width: 600px;      
+            height: 55px;          
+            border-radius: 50px;
+            margin-bottom: 15px;
+            padding: 0 20px;
+            font-size: 16px;       
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.2;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* НЕКЛИКАБЕЛЬНЫЕ (Белые) */
+        .oval-static {
+            background: #ffffff;
+            color: #000000;
+            border: 2px solid #fff;
+        }
+
+        /* КЛИКАБЕЛЬНЫЕ (Цветные/Темные) */
+        .oval-link {
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid var(--pink);
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .oval-link:hover {
+            background: var(--pink);
+            border-color: var(--pink);
+            color: #fff;
+        }
+        a.oval-link { display: flex; }
+
+
+        /* 4. КОНТАКТЫ */
+        .contacts-flex {
+            display: flex;
+            flex-wrap: wrap;
+            background: #292929;
+        }
+        .map-wrapper {
+            flex: 1;
+            min-width: 300px;
+            height: 500px;
+        }
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(100%) invert(100%);
+        }
+        .contact-data {
+            flex: 1;
+            min-width: 300px;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: #fff;
+        }
+        .contact-row {
+            margin-bottom: 25px;
+        }
+        .phone-link {
+            font-size: 24px;
+            font-weight: bold;
+            display: block;
+            text-decoration: none;
+        }
+        .phone-desc {
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+    <div class="sidebar" id="sidebar">
+        <ul class="menu-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="portfolio_tatu.html" style="color:var(--pink);">Портфолио Тату</a></li>
+            <li><a href="portfolio_pirsing.html">Портфолио Пирсинг</a></li>
+            <li><a href="uhod_tatu.html">Уход за тату</a></li>
+            <li><a href="healer.html">Уход за пирсингом</a></li>
+            <li><a href="obuchenie_tatu.html">Обучение тату</a></li>
+            <li><a href="obuchenie_pirsing.html">Обучение пирсингу</a></li>
+            <li><a href="okrashivanie-botoks-keratin.html">Волосы / Окрашивание</a></li>
+            <li><a href="lazernoye-udaleniye.html">Лазерное удаление</a></li>
+            <li><a href="contakty.html">Контакты</a></li>
+            <li><a href="https://dikidi.net/#widget=165223" style="color:var(--pink);">Онлайн-Запись</a></li>
+        </ul>
+    </div>
+
+    <header>
+        <div class="burger-btn" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+        <a href="index.html" class="logo">BLACKMARK</a>
+        <a href="https://vk.com/black_mark_pvk" target="_blank" class="social-link">VK</a>
+    </header>
+
+    <a href="contakty.html" class="float-btn">КОНТАКТЫ</a>
+
+
+    <section class="welcome-block">
+        <div class="welcome-container">
+            <h1 class="welcome-title">Добро пожаловать в тату-студию Black Mark в Первоуральске!</h1>
+            
+            <div class="welcome-text">
+                <p>Мы — команда опытных мастеров, увлеченных искусством татуировки и воплощением самых смелых ваших идей. Здесь каждая деталь имеет значение, а каждая линия — это шаг к созданию уникального шедевра на вашем теле.</p>
+                
+                <p>В нашей уютной и безопасной студии мы предлагаем широкий спектр услуг: от миниатюрных тату до масштабных проектов с индивидуальной разработкой эскиза. Комфорт, стерильность и внимание к вашим пожеланиям — наши приоритеты.</p>
+                
+                <p><strong>Присоединяйтесь к армии наших довольных клиентов и воплотите свою мечту уже сегодня! Мы готовы сделать вашу татуировку не просто изображением, а частью вашей истории.</strong></p>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="marquee-wrap">
+        <div class="marquee-text">ЗАХОДИ НЕ БОЙСЯ! УХОДИ НЕ ПЛАЧЬ! &nbsp;&nbsp; • &nbsp;&nbsp; КАЧЕСТВО! БЕЗОПАСНОСТЬ! СТИЛЬ! &nbsp;&nbsp; • &nbsp;&nbsp; ЗАХОДИ НЕ БОЙСЯ!</div>
+    </div>
+
+
+    <section class="masters-section">
+        <div class="container">
+            <div class="masters-grid">
+                
+                <div class="master-item">
+                    <img src="https://static.tildacdn.com/tild3365-3662-4665-a530-353937646661/noroot.png" class="master-photo-sq" alt="Марина Морро">
+                    <div class="master-content">
+                        <div class="master-name">Марина Морро</div>
+                        <div class="master-role">Руководитель / Тату-Мастер</div>
+                        <p class="master-desc">
+                            Марина Морро – это не только талантливый тату-мастер. Она – душа нашей студии. Благодаря её лидерству, наше пространство наполнено творческой атмосферой.
+                        </p>
+                        <a href="https://vk.com/album-105478249_248468503" target="_blank" class="btn btn-pink" style="width: 100%;">СМОТРЕТЬ ПОРТФОЛИО</a>
+                    </div>
+                </div>
+
+                <div class="master-item">
+                    <img src="https://static.tildacdn.com/tild6533-3366-4530-a437-313966666563/GEM5-gOsJHI.jpg" class="master-photo-sq" alt="Олеся Семерская">
+                    <div class="master-content">
+                        <div class="master-name">Олеся Семерская</div>
+                        <div class="master-role">Дизайнер / Тату-Мастер</div>
+                        <p class="master-desc">
+                            Олеся, наш невероятный тату-мастер и дизайнер. От первого эскиза до финального штриха татуировки — каждый этап работы превращается в увлекательное путешествие в мир искусства.
+                        </p>
+                        <a href="https://vk.com/album-105478249_306099430" target="_blank" class="btn btn-pink" style="width: 100%;">СМОТРЕТЬ ПОРТФОЛИО</a>
+                    </div>
+                </div>
+
+                <div class="master-item">
+                    <img src="https://static.tildacdn.com/tild6231-3865-4336-b430-636131373536/BEZucW6wIT4.jpg" class="master-photo-sq" alt="Алексей Заплатин">
+                    <div class="master-content">
+                        <div class="master-name">Алексей Заплатин</div>
+                        <div class="master-role">Тату-Мастер</div>
+                        <p class="master-desc">
+                            Его работы в стиле реализм настолько детализированы, что кажется, будто они сейчас оживут! Он способен превращать кожу в настоящие произведения искусства.
+                        </p>
+                        <a href="https://vk.com/album-105478249_303059293" target="_blank" class="btn btn-pink" style="width: 100%;">СМОТРЕТЬ ПОРТФОЛИО</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <div class="marquee-wrap">
+        <div class="marquee-text">ЛУЧШИЕ МАСТЕРА ГОРОДА &nbsp;&nbsp; • &nbsp;&nbsp; СТЕРИЛЬНОСТЬ 100% &nbsp;&nbsp; • &nbsp;&nbsp; ИНДИВИДУАЛЬНЫЙ ПОДХОД</div>
+    </div>
+
+
+    <section class="info-bg">
+        <div class="info-bg-content">
+            
+            <div class="info-text-intro">
+                В нашей студии вы найдете дружелюбную атмосферу, в которой каждый клиент чувствует себя комфортно и уверенно. Мы уделяем особое внимание каждому клиенту и стараемся сделать процесс нанесения татуировки или пирсинга максимально приятным и безболезненным.
+            </div>
+            
+            <div class="info-divider"></div>
+            
+            <div class="info-oval oval-static">
+                Работаем для вас: с 11:00-20:00
+            </div>
+            
+            <div class="info-oval oval-static">
+                Все сеансы проходят по предварительной записи
+            </div>
+            
+            <a href="https://vk.com/gim105478249" target="_blank" class="info-oval oval-link">
+                НАПИСАТЬ В VK (СТУДИЯ)
+            </a>
+
+            <a href="https://vk.com/tonyshtil" target="_blank" class="info-oval oval-link">
+                Антон Штиль (Пирсинг)
+            </a>
+
+            <a href="https://vk.com/m.morro" target="_blank" class="info-oval oval-link">
+                Марина Морро (Тату)
+            </a>
+
+        </div>
+    </section>
+
+
+    <div class="marquee-wrap">
+        <div class="marquee-text">ЗАПИШИСЬ НА СЕАНС ПРЯМО СЕЙЧАС! &nbsp;&nbsp; • &nbsp;&nbsp; ЖДЕМ ТЕБЯ В ГОСТИ! &nbsp;&nbsp; • &nbsp;&nbsp; ЗАПИШИСЬ НА СЕАНС!</div>
+    </div>
+
+
+    <div class="contacts-flex">
+        <div class="map-wrapper">
+             <iframe src="https://yandex.ru/map-widget/v1/?ll=59.962841%2C56.915621&z=16&pt=59.962841%2C56.915621,pm2dnl&text=Black%20Mark" width="100%" height="100%" frameborder="0" style="filter: grayscale(100%) invert(100%);"></iframe>
+        </div>
+        <div class="contact-data">
+            <h2 style="margin-bottom: 30px;">НАШИ КОНТАКТЫ</h2>
+            
+            <div class="contact-row">
+                <a href="tel:+79935245578" class="phone-link" style="color: #fff;">+7 993 524 55 78</a>
+                <span class="phone-desc">Тату / Обучение</span>
+            </div>
+
+            <div class="contact-row">
+                <a href="tel:+79956763408" class="phone-link" style="color: var(--pink);">+7 995 676 34 08</a>
+                <span class="phone-desc">Пирсинг</span>
+            </div>
+
+            <div class="contact-row">
+                <a href="tel:+79025010782" class="phone-link" style="color: #ccc; text-decoration: underline;">+7 902 501 07 82</a>
+                <span class="phone-desc">Лазерное удаление</span>
+            </div>
+
+            <div style="font-size: 18px; line-height: 1.5; margin-top: 10px;">
+                г. Первоуральск, ул. Вайнера 45В<br>
+                <span style="font-size: 14px; color: #777;">Встаете лицом к магазину «ПРИЗМА», вход слева за углом, 2 этаж.</span>
+            </div>
+        </div>
+    </div>
+
+
+    <footer>
+        © 2016-2024 Black Mark Studio | Разработка — Егор Хэлл
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+            document.querySelector('.burger-btn').classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>

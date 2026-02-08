@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Black Mark — Тату и пирсинг в Первоуральске</title>
+    
+    <link rel="stylesheet" href="https://static.tildacdn.com/css/fonts-tildasans.css">
+
+    <style>
+        /* --- ГЛОБАЛЬНЫЕ СТИЛИ --- */
+        :root {
+            --pink: #c62197;
+            --black: #000000;
+            --dark: #141414;
+            --grey: #292929;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background-color: var(--black);
+            color: var(--white);
+            font-family: 'TildaSans', Arial, sans-serif;
+            line-height: 1.55;
+            overflow-x: hidden; /* Чтобы меню не расширяло экран */
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        img { max-width: 100%; display: block; }
+        h1, h2, h3 { font-family: 'Georgia', serif; font-weight: 700; text-transform: uppercase; margin: 0 0 20px 0; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section { padding: 80px 0; }
+        .text-center { text-align: center; }
+
+        /* --- КНОПКИ --- */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 15px 30px; border-radius: 30px;
+            font-weight: 700; font-size: 14px; text-transform: uppercase;
+            text-align: center; margin: 5px; cursor: pointer; border: none;
+        }
+        .btn-pink { background: var(--pink); color: #fff; }
+        .btn-pink:hover { background: #e02aa8; box-shadow: 0 0 15px var(--pink); }
+        .btn-grey { background: #e0e0e0; color: #000; }
+        .btn-grey:hover { background: #fff; }
+
+        /* --- ШАПКА (HEADER) --- */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 70px;
+            background: rgba(20, 20, 20, 0.95); backdrop-filter: blur(10px);
+            z-index: 1000; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 20px; box-sizing: border-box; border-bottom: 1px solid #333;
+        }
+        
+        /* Кнопка бургера (3 полоски) */
+        .burger-btn {
+            width: 30px; height: 20px; cursor: pointer; position: relative; z-index: 1002;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .burger-btn span {
+            display: block; width: 100%; height: 3px; background-color: var(--pink);
+            transition: 0.3s; border-radius: 2px;
+        }
+        
+        .logo { font-size: 28px; color: var(--pink); font-family: 'Georgia', serif; font-weight: bold; }
+        
+        .social-link { font-weight: bold; color: var(--pink); font-size: 14px; text-transform: uppercase; }
+
+        /* --- ВЫЕЗЖАЮЩЕЕ МЕНЮ --- */
+        .sidebar {
+            position: fixed; top: 0; left: -100%; width: 300px; height: 100vh;
+            background-color: var(--dark); z-index: 1001;
+            padding: 90px 30px 40px; box-sizing: border-box;
+            transition: 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+            box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+            overflow-y: auto;
+        }
+        .sidebar.active { left: 0; }
+        
+        .menu-list li { margin-bottom: 20px; }
+        .menu-list a { 
+            font-size: 18px; color: #fff; font-weight: 600; 
+            border-bottom: 1px solid transparent; 
+        }
+        .menu-list a:hover { color: var(--pink); border-bottom: 1px solid var(--pink); }
+
+        /* Затемнение фона при открытом меню */
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 1000;
+            opacity: 0; visibility: hidden; transition: 0.3s;
+        }
+        .overlay.active { opacity: 1; visibility: visible; }
+
+        /* Анимация крестика при открытии */
+        .burger-btn.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+        .burger-btn.active span:nth-child(2) { opacity: 0; }
+        .burger-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -7px); }
+
+
+        /* --- HERO (ГЛАВНЫЙ ЭКРАН) --- */
+        .hero {
+            height: 100vh; min-height: 600px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://static.tildacdn.com/tild3231-3563-4739-b336-656635336265/noroot.png');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+        }
+        .hero h1 { font-size: 42px; text-shadow: 0 4px 20px rgba(0,0,0,0.9); margin-bottom: 15px; letter-spacing: 1px; }
+        .hero-subtitle { font-size: 20px; font-weight: 600; text-transform: uppercase; margin-bottom: 40px; text-shadow: 0 2px 10px rgba(0,0,0,0.9); }
+
+        /* --- ПРИВЕТСТВИЕ --- */
+        .intro { background: #fff; color: #000; }
+        .intro-flex { display: flex; flex-wrap: wrap; align-items: center; gap: 50px; }
+        .intro-text { flex: 2; min-width: 300px; font-size: 18px; }
+        .intro-person { flex: 1; min-width: 250px; text-align: center; }
+        .intro-person img { width: 250px; height: 250px; border-radius: 50%; object-fit: cover; margin: 0 auto 15px; border: 4px solid var(--pink); }
+
+        /* --- БЕГУЩАЯ СТРОКА --- */
+        .marquee { background: var(--pink); padding: 15px 0; overflow: hidden; white-space: nowrap; }
+        .marquee span { display: inline-block; padding-left: 100%; animation: scroll 20s linear infinite; font-weight: 700; font-size: 18px; }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+        /* --- УСЛУГИ (СЕТКА) --- */
+        .services-block { background: #111; }
+        .services-flex { display: flex; flex-wrap: wrap; gap: 40px; }
+        .services-gallery { flex: 1.5; min-width: 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .services-gallery img { width: 100%; height: 250px; object-fit: cover; border-radius: 8px; }
+        .services-text { flex: 1; min-width: 300px; display: flex; flex-direction: column; justify-content: center; }
+
+        /* --- КОМАНДА --- */
+        .team { background: #fff; color: #000; text-align: center; }
+        .team-flex { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 50px; }
+        .team-member { width: 300px; }
+        .team-member img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; margin: 0 auto 20px; border: 3px solid var(--pink); }
+        
+        /* --- ИНФОБЛОК С ФОНОМ --- */
+        .info-bg {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://static.tildacdn.com/tild3561-6439-4932-b062-346139333835/noroot.png');
+            background-size: cover; background-position: center;
+            text-align: center; color: #fff; padding: 100px 20px;
+        }
+        .info-content { max-width: 900px; margin: 0 auto; }
+        .info-content h2 { font-size: 24px; line-height: 1.4; margin-bottom: 30px; }
+        .info-divider { width: 100%; height: 1px; background: rgba(255,255,255,0.5); margin: 40px 0; }
+        .work-time { background: rgba(255,255,255,0.1); display: inline-block; padding: 20px 40px; border-radius: 40px; margin-bottom: 30px; backdrop-filter: blur(5px); }
+
+        /* --- КОНТАКТЫ --- */
+        .contacts-flex { display: flex; flex-wrap: wrap; background: var(--grey); }
+        .map-wrapper { flex: 1; min-width: 300px; height: 600px; }
+        .map-wrapper iframe { width: 100%; height: 100%; border: none; filter: grayscale(100%) invert(100%); }
+        .contact-data { flex: 1; min-width: 300px; padding: 50px; display: flex; flex-direction: column; justify-content: center; }
+        .phone { font-size: 26px; font-weight: 700; display: block; margin-top: 20px; }
+        .phone-label { font-size: 14px; color: #aaa; display: block; }
+
+        /* --- ОТЗЫВЫ --- */
+        .reviews { background: #fff; padding: 60px 0; }
+        .reviews-widget { max-width: 800px; margin: 0 auto; height: 600px; border: 1px solid #eee; border-radius: 10px; overflow: hidden; }
+
+        /* --- ФУТЕР --- */
+        footer { background: var(--grey); color: #fff; padding: 30px; text-align: center; font-size: 14px; border-top: 1px solid #444; }
+
+        /* Плавающая кнопка "Контакты" */
+        .float-btn {
+            position: fixed; bottom: 20px; left: 20px; z-index: 998;
+            background: var(--pink); color: #fff; padding: 12px 25px;
+            border-radius: 30px; font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        /* Адаптив для мобилок */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 32px; }
+            .services-gallery img { height: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <div class="sidebar" id="sidebar">
+        <ul class="menu-list">
+            <li><a href="index.html" style="color:var(--pink);">Главная</a></li>
+            <li><a href="portfolio_tatu.html">Портфолио Тату</a></li>
+            <li><a href="portfolio_pirsing.html">Портфолио Пирсинг</a></li>
+            <li><a href="uhod_tatu.html">Уход за тату</a></li>
+            <li><a href="healer.html">Уход за пирсингом</a></li>
+            <li><a href="obuchenie_tatu.html">Обучение тату</a></li>
+            <li><a href="obuchenie_pirsing.html">Обучение пирсингу</a></li>
+            <li><a href="okrashivanie-botoks-keratin.html">Волосы / Окрашивание</a></li>
+            <li><a href="lazernoye-udaleniye.html">Лазерное удаление</a></li>
+            <li><a href="contakty.html">Контакты</a></li>
+            <li><a href="https://dikidi.net/#widget=165223" style="color:var(--pink);">Онлайн-Запись</a></li>
+        </ul>
+    </div>
+
+    <header>
+        <div class="burger-btn" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        
+        <a href="index.html" class="logo">BLACKMARK</a>
+        
+        <a href="https://vk.com/black_mark_pvk" target="_blank" class="social-link">VK</a>
+    </header>
+
+    <a href="contakty.html" class="float-btn">КОНТАКТЫ</a>
+
+    <section class="hero">
+        <div class="container">
+            <h1>СТУДИЯ ТАТУ И ПИРСИНГА<br>В ПЕРВОУРАЛЬСКЕ</h1>
+            <div class="hero-subtitle">Творческое объединение опытных мастеров</div>
+            <div>
+                <a href="https://dikidi.net/#widget=165223" target="_blank" class="btn btn-pink">ОНЛАЙН-ЗАПИСЬ</a>
+                <a href="https://vk.com/im?media=&amp;sel=-105478249" target="_blank" class="btn btn-grey">КОНСУЛЬТАЦИЯ В VK</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section intro">
+        <div class="container intro-flex">
+            <div class="intro-text">
+                <p>Каждый день, открывая двери нашей студии, мы испытываем невероятную радость видеть ваши улыбки и доверие!</p>
+                <p>Спасибо вам за то, что доверяете нам свои самые яркие идеи и жизненные истории. Мы ценим каждого из вас и стремимся создавать атмосферу, в которой каждый чувствует себя комфортно и уверенно.</p>
+                <p><strong>Приходите к нам за вдохновением, креативом и профессионализмом. Вместе мы создадим нечто действительно особенное!</strong></p>
+            </div>
+            <div class="intro-person">
+                <img src="https://static.tildacdn.com/tild3364-6664-4164-b134-303963633564/noroot.png" alt="Марина Морро">
+                <h3>Марина Морро</h3>
+                <p>Руководитель студии</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee">
+        <span>БОЛЬНО! ДОРОГО! НАВСЕГДА! &nbsp;&nbsp;&nbsp; БОЛЬНО! ДОРОГО! НАВСЕГДА! &nbsp;&nbsp;&nbsp; БОЛЬНО! ДОРОГО! НАВСЕГДА!</span>
+    </div>
+
+    <section class="section services-block">
+        <div class="container services-flex">
+            <div class="services-gallery">
+                <img src="https://static.tildacdn.com/tild6233-6164-4663-b035-383461373035/eqWato3QgfU.jpg">
+                <img src="https://static.tildacdn.com/tild3932-6464-4163-b962-646664313061/noroot.png">
+                <img src="https://static.tildacdn.com/tild3562-6264-4963-b835-643936663135/HNfRcBfnBt8.jpg">
+                <img src="https://static.tildacdn.com/tild3363-3964-4331-b665-376534623831/JrUSO4QaIZo_1.jpg">
+            </div>
+            <div class="services-text">
+                <h2>Ищете тату и пирсинг студию в Первоуральске?</h2>
+                <p>Наша студия предлагает профессиональные услуги по созданию качественных татуировок. Мастера студии помогут вам подобрать идеальный эскиз, перекрыть старую татуировку или выполнить новую тату, под ваш запрос.</p>
+                <p style="color: #aaa; font-size: 14px;">Мы специализируемся на татуировках разных стилей: Old School, Реализм, Акварель, New School, Японский стиль, Blackwork, Минимализм, Геометрия, Графика, Дотворк, Трайбл, Чикано, Биомеханика, Полинезийский, Хоррор и многие другие</p>
+                <a href="tel:+79935245578" class="btn btn-pink" style="align-self: flex-start; margin-top: 20px;">ПОЗВОНИТЬ</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee">
+        <span>БЕРЕГИТЕ СЕБЯ! ЛЮБИТЕ ПИРСИНГ! &nbsp;&nbsp;&nbsp; БЕРЕГИТЕ СЕБЯ! ЛЮБИТЕ ПИРСИНГ!</span>
+    </div>
+
+    <section class="section team">
+        <div class="container">
+            <h2 style="max-width: 600px; margin: 0 auto 40px auto;">Обеспечиваем наилучший сервис, чтобы сделать наших клиентов счастливыми</h2>
+            
+            <div class="team-flex">
+                <div class="team-member">
+                    <img src="https://static.tildacdn.com/tild3331-6138-4635-b232-376334613530/noroot.png">
+                    <div class="team-name">Антон Штиль</div>
+                    <div class="team-role">Ведущий пирсер</div>
+                    <p style="font-size: 14px;">Пирсинг для меня не просто прокалывание кожи, это целое искусство с точным знанием анатомии человека.</p>
+                    <a href="https://vk.com/tonyshtil" target="_blank" style="color: var(--pink); font-weight: bold;">VK</a>
+                </div>
+                
+                <div class="team-member">
+                    <img src="https://static.tildacdn.com/tild3763-3833-4338-b965-313238643830/195dffb6-1126-407e-a.jpg">
+                    <div class="team-name">Марина Морро</div>
+                    <div class="team-role">Руководитель / Тату-Мастер</div>
+                    <p style="font-size: 14px;">Для меня тату – это не просто рисунок на коже, а настоящий стиль жизни, способ самовыражения.</p>
+                    <a href="https://vk.com/m.morro" target="_blank" style="color: var(--pink); font-weight: bold;">VK</a>
+                </div>
+
+                <div class="team-member">
+                    <img src="https://static.tildacdn.com/tild3731-6437-4662-b365-303165393066/noroot.png">
+                    <div class="team-name">Олеся Семерская</div>
+                    <div class="team-role">Дизайнер / Тату-Мастер</div>
+                    <p style="font-size: 14px;">Каждая сделанная мной тату – это маленькое произведение искусства, созданное с любовью.</p>
+                    <a href="https://vk.com/semerapascuda" target="_blank" style="color: var(--pink); font-weight: bold;">VK</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee">
+        <span>КАЧЕСТВО! БЕЗОПАСНОСТЬ! ОПЫТ! &nbsp;&nbsp;&nbsp; КАЧЕСТВО! БЕЗОПАСНОСТЬ! ОПЫТ!</span>
+    </div>
+
+    <section class="info-bg">
+        <div class="info-content">
+            <h2>Вас привлекает возможность изменить себя и подчеркнуть индивидуальность? Наша студия тату и пирсинга Black Mark готова подарить вам уникальный стиль и яркие акценты!</h2>
+            
+            <p><strong>Пирсинг:</strong><br>Хотите сделать пирсинг, который подчеркнёт вашу индивидуальность? Мы предлагаем самые разнообразные варианты: пирсинг носа, ушей, брови, губ, пупка, а также более экзотичные. Используем только безопасные и качественные материалы.</p>
+            
+            <p><strong>Татуировки для настоящих ценителей искусства:</strong><br>Хотите сделать тату, которая станет отражением вашей души или перекроет старый рисунок? В наших мастерах вы найдете не только профессионалов, но и художников.</p>
+            
+            <div class="info-divider"></div>
+            
+            <div class="work-time">
+                <p style="margin:0; font-weight: bold; font-size: 20px;">Работаем для вас: с 11:00-20:00</p>
+                <p style="margin:0; font-size: 16px;">Все сеансы проходят по предварительной записи</p>
+            </div>
+            
+            <br>
+            
+            <div style="margin-top: 30px;">
+                <a href="https://vk.com/gim105478249" target="_blank" class="btn btn-pink">Написать в VK</a>
+                <a href="https://vk.com/tonyshtil" target="_blank" class="btn btn-grey">Антон Штиль - Пирсинг</a>
+                <a href="https://vk.com/m.morro" target="_blank" class="btn btn-grey">Марина Морро - Тату</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee">
+        <span>МЫ ПРОТИВ ПЛОХОГО СТИЛЯ! СТИЛЬ - ЭТО ОСНОВА! &nbsp;&nbsp;&nbsp; СТИЛЬ - ЭТО ОСНОВА!</span>
+    </div>
+
+    <div class="contacts-flex">
+        <div class="map-wrapper">
+            <iframe src="https://yandex.ru/map-widget/v1/?ll=59.962841%2C56.915621&z=16&pt=59.962841%2C56.915621,pm2dnl&text=Black%20Mark"></iframe>
+        </div>
+        <div class="contact-data">
+            <h2>Наши контакты:</h2>
+            
+            <a href="tel:+79935245578" class="phone" style="color: #fff;">+7 993 524 55 78</a>
+            <span class="phone-label">Сюда за тату</span>
+
+            <a href="tel:+79956763408" class="phone" style="color: var(--pink);">+7 995 676 34 08</a>
+            <span class="phone-label">Если нужен пирсинг</span>
+
+            <a href="tel:+79025010782" class="phone" style="color: #ccc; text-decoration: underline;">+7 902 501 07 82</a>
+            <span class="phone-label">Если нужно удалить тату</span>
+
+            <p style="margin-top: 30px; font-size: 18px; line-height: 1.6;">
+                Свердловская область, город Первоуральск, Улица Вайнера 45В<br>
+                Встаете лицом к магазину «ПРИЗМА», вход будет слева за углом, стеклянная дверь, заходите, справа увидите лестницу, поднимаетесь на второй этаж, направо черная дверь, Вы пришли
+            </p>
+        </div>
+    </div>
+
+    <section class="section reviews">
+        <div class="container text-center">
+            <h2 style="color: #000; margin-bottom: 30px;">Отзывы на Яндекс.Картах</h2>
+            <div class="reviews-widget">
+                <iframe src="https://yandex.ru/maps-reviews-widget/234036698257?comments" style="width:100%;height:100%;border:none;"></iframe>
+            </div>
+            <a href="https://yandex.ru/maps/org/blackmark/234036698257/" target="_blank" style="color: #555; font-size: 12px; margin-top: 10px; display: block;">BlackMark на карте Первоуральска — Яндекс Карты</a>
+        </div>
+    </section>
+
+    <footer>
+        © Разработка и продвижение сайта-Антон Штиль
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+            document.querySelector('.burger-btn').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
